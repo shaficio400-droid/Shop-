@@ -140,7 +140,7 @@ try {
   })
   check(placed.status === 201 || placed.status === 200, 'POST /api/orders creates an order', placed.status)
   const order = placed.data.order
-  check(/^SH-[A-Z0-9]{4}$/.test(order.code), 'order has a real reference code', order.code)
+  check(/^SH-[A-Z0-9]{6}$/.test(order.code), 'order has a real reference code', order.code)
   check(order.itemCount === 7, 'order records the item count', order.itemCount)
   check(order.total === 42, 'order records the total', order.total)
   check(order.slot === slot, 'order records the delivery window', order.slot)

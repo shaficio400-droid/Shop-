@@ -98,6 +98,19 @@ const orderCode = () => {
 
 const nowIso = () => new Date().toISOString()
 
+/**
+ * A device that has never been used still holds the untouched starter list.
+ * Restoring a client-side copy is only safe in that state, so a real user list
+ * or order history is never overwritten.
+ */
+const isPristine = (device) =>
+  device.orders.length === 0 &&
+  device.items.length === STARTER_IDS.length &&
+  device.items.every(
+    (item, index) =>
+      item.productId === STARTER_IDS[index] && item.qty === 1 && !item.checked && !item.custom,
+  )
+
 const itemFromProduct = (productId, qty = 1) => {
   const product = CATALOG_BY_ID.get(productId)
   if (!product) return null
@@ -397,7 +410,7 @@ export async function resetDevice(deviceId) {
  */
 export async function restoreDevice(deviceId, input = {}) {
   const device = ensureDevice(deviceId)
-  if (device.items.length > 0 || device.orders.length > 0) {
+  if (!isPristine(device)) {
     return { state: snapshot(deviceId), restored: false }
   }
   const items = Array.isArray(input.items) ? input.items.slice(0, 100) : []
