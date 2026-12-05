@@ -10,9 +10,10 @@ const FILTERS: Category[] = ['All', 'Grains', 'Oils', 'Pasta', 'Fresh', 'Househo
 type Props = {
   onNavigate: (tab: Tab) => void
   onAddItem: () => void
+  onCheckout: () => void
 }
 
-export function HomeScreen({ onNavigate, onAddItem }: Props) {
+export function HomeScreen({ onNavigate, onAddItem, onCheckout }: Props) {
   const {
     entries,
     total,
@@ -25,6 +26,7 @@ export function HomeScreen({ onNavigate, onAddItem }: Props) {
     removeCustomItem,
     showToast,
     addProduct,
+    products,
   } = useStore()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Category>('All')
@@ -42,8 +44,11 @@ export function HomeScreen({ onNavigate, onAddItem }: Props) {
   }, [entries, filter, query])
 
   const suggestions = useMemo(
-    () => PRODUCTS.filter((product) => !entries.some((entry) => entry.id === product.id)).slice(0, 6),
-    [entries],
+    () =>
+      products
+        .filter((product) => !entries.some((entry) => entry.productId === product.id))
+        .slice(0, 6),
+    [entries, products],
   )
 
   const pct = budget > 0 ? Math.min(100, Math.round((total / budget) * 100)) : 0
@@ -146,6 +151,22 @@ export function HomeScreen({ onNavigate, onAddItem }: Props) {
           <span>To go</span>
         </div>
       </div>
+
+      {entries.length > 0 && (
+        <button type="button" className="checkout-cta" onClick={onCheckout}>
+          <span className="checkout-cta__icon" aria-hidden="true">
+            <Icon name="truck" size={19} />
+          </span>
+          <span className="checkout-cta__text">
+            <b>Place order</b>
+            <small>
+              {entries.length} {entries.length === 1 ? 'item' : 'items'} · {money(total)} ·{' '}
+              {allDone ? 'all checked' : `${open} to go`}
+            </small>
+          </span>
+          <Icon name="chevron" size={16} />
+        </button>
+      )}
 
       <div className="chips" role="tablist" aria-label="Filter list by category">
         {FILTERS.map((option) => (
@@ -277,7 +298,7 @@ export function HomeScreen({ onNavigate, onAddItem }: Props) {
       )}
 
       <p className="fineprint">
-        <Icon name="shield" size={13} /> Saved on this device — no account needed.
+        <Icon name="shield" size={13} /> Synced with your household list — no account needed.
       </p>
     </section>
   )
