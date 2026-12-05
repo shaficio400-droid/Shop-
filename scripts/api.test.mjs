@@ -190,6 +190,7 @@ try {
   console.log('\nrestore + reset')
   const restore = await call('/api/restore', {
     method: 'POST',
+    device: OTHER,
     body: {
       items: [
         {
@@ -212,6 +213,12 @@ try {
   check(restore.data.restored === true, 'restore accepts a saved client list', restore.data.restored)
   check(restore.data.state.items.length === 1, 'restored list replaces the server list', restore.data.state.items.length)
   check(restore.data.state.total === 30, 'restored total recalculated', restore.data.state.total)
+
+  const guarded = await call('/api/restore', {
+    method: 'POST',
+    body: { items: [{ name: 'Overwrite attempt', price: 1, qty: 1, category: 'Pantry' }] },
+  })
+  check(guarded.data.restored === false, 'restore never overwrites a device that already has real data')
 
   const reset = await call('/api/reset', { method: 'POST' })
   check(reset.data.state.items.length === 7, 'reset returns the starter list', reset.data.state.items.length)
