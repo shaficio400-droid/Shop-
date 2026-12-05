@@ -15,6 +15,7 @@ import {
   CATEGORIES,
   DEFAULT_ADDRESS,
   DEFAULT_BUDGET,
+  DELIVERY_SLOTS,
   STARTER_IDS,
   STARTER_NOTIFICATIONS,
 } from './catalog.mjs'
@@ -225,7 +226,8 @@ export function snapshot(deviceId) {
 export const bootstrapPayload = (deviceId) => ({
   products: CATALOG,
   categories: CATEGORIES,
-  deliverySlots: (await0 = undefined, undefined), // replaced below
+  deliverySlots: DELIVERY_SLOTS,
+  state: snapshot(deviceId),
 })
 
 /* ----------------------------------------------------------------- mutations */
