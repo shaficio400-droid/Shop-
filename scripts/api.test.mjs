@@ -89,7 +89,7 @@ try {
 
   console.log('\nlist mutations')
   const added = await call('/api/items', { method: 'POST', body: { productId: 'caano' } })
-  check(added.status === 200, 'POST /api/items adds a product', added.status)
+  check(added.status === 201, 'POST /api/items adds a product', added.status)
   check(added.data.state.items.length === 8, 'list grows to 8 items', added.data.state.items.length)
   check(added.data.state.total === 44, 'total recalculated to $44', added.data.state.total)
 

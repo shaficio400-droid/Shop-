@@ -307,7 +307,8 @@ export async function createOrder(deviceId, input = {}) {
   const device = ensureDevice(deviceId)
   if (device.items.length === 0) return { error: 'empty-list' }
 
-  const address = cleanText(input.address, 120) || device.settings.address
+  const provided = typeof input.address === 'string' ? input.address : null
+  const address = provided === null ? device.settings.address : cleanText(provided, 120)
   if (address.length < 5) return { error: 'address-required' }
   const slot = cleanText(input.slot, 40) || 'Today · 5:00 – 7:00 PM'
 
