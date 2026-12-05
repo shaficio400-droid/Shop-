@@ -128,7 +128,7 @@ export const STARTER_NOTIFICATIONS: AppNotification[] = [
     id: 'n4',
     kind: 'list',
     title: 'Weekly budget is on track',
-    body: 'You have spent $77 of your $120 budget. Nice pacing this week.',
+    body: 'You have spent $42 of your $120 budget. Nice pacing this week.',
     time: 'Yesterday',
     group: 'Earlier',
     unread: false,

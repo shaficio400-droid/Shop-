@@ -1,0 +1,30 @@
+{
+  "name": "Shop — Smart Grocery List",
+  "short_name": "Shop",
+  "description": "A calm, premium grocery list and pantry explorer. No account needed.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F4FA",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
