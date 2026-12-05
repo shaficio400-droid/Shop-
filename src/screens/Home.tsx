@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../components/Icon'
 import { useStore } from '../store'
-import { PRODUCTS, type Category } from '../data'
+import type { Category } from '../data'
 import type { Tab } from '../components/BottomNav'
 import { money } from '../utils'
 
