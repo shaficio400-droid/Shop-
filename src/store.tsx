@@ -190,11 +190,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const entries = useMemo<ListEntry[]>(() => {
-    const products = PRODUCTS.filter((p) => (state.quantities[p.id] ?? 0) > 0).map((p) => ({
-      ...p,
-      qty: state.quantities[p.id] ?? 0,
-    }))
-    return [...state.custom, ...products]
+    const products: ListEntry[] = PRODUCTS.filter((p) => (state.quantities[p.id] ?? 0) > 0).map(
+      (p) => ({
+        ...p,
+        qty: state.quantities[p.id] ?? 0,
+      }),
+    )
+    const custom: ListEntry[] = state.custom.map((item) => ({ ...item, qty: 1 }))
+    return [...custom, ...products]
   }, [state.custom, state.quantities])
 
   const total = useMemo(
