@@ -12,7 +12,9 @@ ENV NODE_ENV=production \
     PORT=3000
 COPY --from=build /app/dist ./dist
 COPY server.mjs ./server.mjs
+COPY server ./server
 COPY package.json ./package.json
+RUN mkdir -p /app/data && chown -R node:node /app/data
 USER node
 EXPOSE 3000
 CMD ["node", "server.mjs"]
