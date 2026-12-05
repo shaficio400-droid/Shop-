@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../components/Icon'
 import { useStore } from '../store'
-import { CATEGORIES, PRODUCTS, type Category } from '../data'
+import { CATEGORIES, type Category } from '../data'
 import type { Tab } from '../components/BottomNav'
 import { money } from '../utils'
 
@@ -10,18 +10,19 @@ type Props = {
 }
 
 export function ExploreScreen({ onNavigate }: Props) {
-  const { addProduct, decrementProduct, quantityOf, entries, showToast } = useStore()
+  const { addProduct, decrementProduct, quantityOf, entries, showToast, products: catalog } =
+    useStore()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<Category>('All')
 
   const products = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    return PRODUCTS.filter(
+    return catalog.filter(
       (product) =>
         (category === 'All' || product.category === category) &&
         product.name.toLowerCase().includes(needle),
     )
-  }, [category, query])
+  }, [catalog, category, query])
 
   return (
     <section className="screen">

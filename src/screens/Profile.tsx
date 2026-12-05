@@ -17,6 +17,7 @@ export function ProfileScreen() {
     toggleNotifications,
     resetApp,
     showToast,
+    orders,
   } = useStore()
   const [aboutOpen, setAboutOpen] = useState(false)
 
@@ -69,6 +70,39 @@ export function ProfileScreen() {
           <span>Under budget</span>
         </div>
       </div>
+
+      <p className="group-title">Orders</p>
+      {orders.length === 0 ? (
+        <div className="orders-empty">
+          <span className="orders-empty__icon" aria-hidden="true">
+            <Icon name="truck" size={19} />
+          </span>
+          <div>
+            <b>No orders yet</b>
+            <p>Place an order from your list and the receipt appears here.</p>
+          </div>
+        </div>
+      ) : (
+        <div className="orders">
+          {orders.slice(0, 5).map((order) => (
+            <article className="order-card" key={order.id}>
+              <div className="order-card__top">
+                <b>{order.code}</b>
+                <span className="status-pill">{order.status}</span>
+              </div>
+              <p className="order-card__meta">
+                {order.itemCount} {order.itemCount === 1 ? 'item' : 'items'} · {money(order.total)}
+              </p>
+              <div className="order-card__foot">
+                <span>
+                  <Icon name="clock" size={13} /> {order.slot}
+                </span>
+                <span>{new Date(order.createdAt).toLocaleDateString()}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
       <p className="group-title">Preferences</p>
       <div className="settings">
@@ -148,7 +182,8 @@ export function ProfileScreen() {
         Reset app data
       </button>
       <p className="fineprint">
-        <Icon name="shield" size={13} /> Your list never leaves this device.
+        <Icon name="shield" size={13} /> Your list and orders are saved on the Shop server for this
+        device.
       </p>
 
       <Sheet
@@ -159,19 +194,19 @@ export function ProfileScreen() {
       >
         <div className="about">
           <p>
-            Shop keeps a single, beautiful list for your household. Everything is stored locally on
-            your device, so there is no account, no password and no sign-up — open it and start
-            adding items.
+            Shop keeps a single, beautiful list for your household. Your list, preferences and orders
+            are stored on the Shop server against an anonymous device key, so there is no account,
+            no password and no sign-up — open it and start adding items.
           </p>
           <ul className="about__list">
             <li>
-              <Icon name="check" size={14} strokeWidth={2.4} /> Offline-first list and preferences
+              <Icon name="check" size={14} strokeWidth={2.4} /> Live product catalog served by the API
             </li>
             <li>
-              <Icon name="check" size={14} strokeWidth={2.4} /> Budget tracking with gentle nudges
+              <Icon name="check" size={14} strokeWidth={2.4} /> Real checkout with delivery windows
             </li>
             <li>
-              <Icon name="check" size={14} strokeWidth={2.4} /> Explore local staples and fresh goods
+              <Icon name="check" size={14} strokeWidth={2.4} /> Offline copy of your list and orders
             </li>
           </ul>
           <button
